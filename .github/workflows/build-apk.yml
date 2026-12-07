@@ -31,6 +31,8 @@ jobs:
             PROJECT_DIR=$(find extracted -name "build.gradle*" -printf "%h\n" | sort | head -n 1)
           fi
           cd "$PROJECT_DIR"
+          echo "" >> gradle.properties
+          echo "android.useAndroidX=true" >> gradle.properties
           gradle assembleDebug
 
       - name: 完成したAPKを保存
