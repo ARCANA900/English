@@ -19,19 +19,19 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Gradle 8.7をセットアップ
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
       - name: APKをビルド
         run: |
-          PROJECT_DIR=$(find extracted -name "gradlew" -printf "%h\n" | head -n 1)
+          PROJECT_DIR=$(find extracted -name "settings.gradle*" -printf "%h\n" | head -n 1)
           if [ -z "$PROJECT_DIR" ]; then
-            echo "gradlewが見つからないためGradleを直接実行します"
             PROJECT_DIR=$(find extracted -name "build.gradle*" -printf "%h\n" | sort | head -n 1)
-            cd "$PROJECT_DIR"
-            gradle assembleDebug
-          else
-            cd "$PROJECT_DIR"
-            chmod +x ./gradlew
-            ./gradlew assembleDebug
           fi
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
 
       - name: 完成したAPKを保存
         uses: actions/upload-artifact@v4
